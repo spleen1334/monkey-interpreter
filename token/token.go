@@ -48,6 +48,7 @@ const (
 	RETURN   = "RETURN"
 )
 
+// possible keywords of language
 var keywords = map[string]TokenType{
 	"fn":     FUNCTION,
 	"let":    LET,
@@ -58,6 +59,7 @@ var keywords = map[string]TokenType{
 	"return": RETURN,
 }
 
+// custom variable or keyword token
 func LookupIdent(ident string) TokenType {
 	if tok, ok := keywords[ident]; ok {
 		return tok

@@ -4,8 +4,8 @@ import "monkey-interpreter/token"
 
 type Lexer struct {
 	input        string
-	position     int  // current position (current char = ch)
-	readPosition int  // current reading position (next char)
+	position     int  // current position (current char == ch)
+	readPosition int  // reading position (next char)
 	ch           byte // current char inspected
 }
 
@@ -15,6 +15,16 @@ func New(input string) *Lexer {
 	return l
 }
 
+// peek next character used for == != and other 2 char tokens, no increment of 'pointer'
+func (l *Lexer) peekChar() byte {
+	if l.readPosition >= len(l.input) {
+		return 0
+	} else {
+		return l.input[l.readPosition]
+	}
+}
+
+// read character and progress 'pointer' to next position
 func (l *Lexer) readChar() {
 	if l.readPosition >= len(l.input) {
 		l.ch = 0 // end of input
@@ -25,15 +35,7 @@ func (l *Lexer) readChar() {
 	l.readPosition += 1
 }
 
-// peek next character used for == != and other 2 char tokens, no increment for reader
-func (l *Lexer) peekChar() byte {
-	if l.readPosition >= len(l.input) {
-		return 0
-	} else {
-		return l.input[l.readPosition]
-	}
-}
-
+// read identifier and advance position until you reach non-character
 func (l *Lexer) readNumber() string {
 	position := l.position
 	for isDigit(l.ch) {
