@@ -1,4 +1,4 @@
 # Thosten Bell - Writing an Interpreter in GO
 
 
-page 16
+page 21
